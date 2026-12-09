@@ -63,9 +63,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .offer{margin-top:48px;background:#4d1f00;color:#fff;text-align:center;padding:40px 20px;letter-spacing:.1em}
 .offer small{font-size:12px}
 .offer .pct{display:inline-block;margin:12px 0;padding:6px 26px;border:solid #fff;border-width:1px 0;font-size:34px}
-.offer .code{display:inline-block;margin:10px 0 16px;padding:12px 30px;background:#fff;color:#111}
-.offer .copy{display:block;margin:0 auto 14px;font-size:12px;color:#fff}
-.offer p{font-size:12px;line-height:1.9}
+.offer p{margin-top:18px;font-size:12px;line-height:1.9}
 .resv{display:block;width:fit-content;margin:36px auto 0;padding:16px 40px;background:#000;color:#fff;text-decoration:none;text-align:center;font-size:13px;letter-spacing:.14em}
 </style>
 </head>
@@ -125,10 +123,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 const LANGS=[['en','English'],['ja','日本語'],['ko','한국어'],['vi','Tiếng Việt']];
 const UI={
   special:['SPECIAL OFFER','特別オファー','특별 혜택','ƯU ĐÃI ĐẶC BIỆT'],
-  coupon:['COUPON CODE','クーポンコード','쿠폰 코드','MÃ GIẢM GIÁ'],
-  copy:['[ COPY CODE ]','［ コードをコピー ］','[ 코드 복사 ]','[ SAO CHÉP MÃ ]'],
-  copied:['COPIED!','コピーしました','복사되었습니다','ĐÃ SAO CHÉP!'],
-  note:['Copy this code and enter it during your reservation.','このコードをコピーして予約時に入力してください。','이 코드를 복사하여 예약 시 입력해 주세요.','Sao chép mã này và nhập khi đặt bàn.'],
+  note:['The benefits offered with this coupon are the services set by each store as of the day of your visit. Please note that the benefits applied will be those in effect on the day of use, not those shown at the time of booking.','このクーポンで受けられる特典は、利用当日の時点で店ごとに設定された内容のサービスとなります。確認時の内容ではなく、利用当日の特典内容が適用されますのでご了承ください。','이 쿠폰으로 받을 수 있는 혜택은 이용 당일 기준으로 매장별로 설정된 서비스 내용입니다. 확인 시점의 내용이 아닌 이용 당일의 혜택 내용이 적용되오니 양해 부탁드립니다.','Ưu đãi từ phiếu giảm giá này là dịch vụ do từng cửa hàng quy định tại thời điểm ngày sử dụng. Ưu đãi được áp dụng sẽ là nội dung có hiệu lực vào ngày sử dụng, không phải nội dung tại thời điểm xác nhận. Mong quý khách thông cảm.'],
   reserve:['MAKE A RESERVATION','ご予約はこちらから','예약하기','ĐẶT BÀN NGAY'],
   open:['OPEN','営業時間','영업시간','GIỜ MỞ CỬA'],
   back:['← BACK','← 戻る','← 뒤로','← QUAY LẠI']
@@ -420,17 +415,10 @@ function renderShop(id){
     <span data-sa="${id}"></span><br>${d.tel}</div>
   <div class="vwrap" id="vwrap">${NO_VIDEO.includes(id)?'<div class="vsoon">Coming soon…</div>':'<button class="vplay" id="vplay" aria-label="play">▶</button>'}</div>
   <div class="slider" id="slider">${[1,2,3].map(i=>`<img src="images/${base}-food-${i}.png" alt="" loading="eager" decoding="async" fetchpriority="high">`).join('')}</div>
-  <div class="offer"><small data-u="special"></small><br><span class="pct">10<small>%</small> OFF</span><br>
-    <small data-u="coupon"></small><br><span class="code">${d.code}</span>
-    <button class="copy" id="copy" data-u="copy"></button>
+  <div class="offer"><small data-u="special"></small><br><span class="pct">10<small>%</small> OFF</span>
     <p data-u="note"></p></div>
   <a class="resv" href="${d.url}" target="_blank" rel="noopener" data-u="reserve"></a>`;
   if(!NO_VIDEO.includes(id))mountVideo(id);
-  $('copy').onclick=async()=>{
-    try{await navigator.clipboard.writeText(d.code)}catch(e){const t=document.createElement('textarea');t.value=d.code;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
-    const b=$('copy');b.dataset.u='copied';updateText();
-    setTimeout(()=>{b.dataset.u='copy';updateText()},1600);
-  };
 }
 
 /* ========== 動画（全ブラウザ対応の自動再生） ========== */
