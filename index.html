@@ -123,7 +123,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 const LANGS=[['en','English'],['ja','日本語'],['ko','한국어'],['vi','Tiếng Việt']];
 const UI={
   special:['SPECIAL OFFER','特別オファー','특별 혜택','ƯU ĐÃI ĐẶC BIỆT'],
-  note:['The benefits offered with this coupon are the services set by each store as of the day of your visit. Please note that the benefits applied will be those in effect on the day of use, not those shown at the time of booking.','このクーポンで受けられる特典は、利用当日の時点で店ごとに設定された内容のサービスとなります。確認時の内容ではなく、利用当日の特典内容が適用されますのでご了承ください。','이 쿠폰으로 받을 수 있는 혜택은 이용 당일 기준으로 매장별로 설정된 서비스 내용입니다. 확인 시점의 내용이 아닌 이용 당일의 혜택 내용이 적용되오니 양해 부탁드립니다.','Ưu đãi từ phiếu giảm giá này là dịch vụ do từng cửa hàng quy định tại thời điểm ngày sử dụng. Ưu đãi được áp dụng sẽ là nội dung có hiệu lực vào ngày sử dụng, không phải nội dung tại thời điểm xác nhận. Mong quý khách thông cảm.'],
+  note:['The benefits offered with this coupon are the services set by each store as of the day of your visit. Please note that the benefits applied will be those in effect on the day of use, not those shown at the time of confirmation.','このクーポンで受けられる特典は、利用当日の時点で店ごとに設定された内容のサービスとなります。確認時の内容ではなく、利用当日の特典内容が適用されますのでご了承ください。','이 쿠폰으로 받을 수 있는 혜택은 이용 당일 기준으로 매장별로 설정된 서비스 내용입니다. 확인 시점의 내용이 아닌 이용 당일의 혜택 내용이 적용되오니 양해 부탁드립니다.','Ưu đãi từ phiếu giảm giá này là dịch vụ do từng cửa hàng quy định tại thời điểm ngày sử dụng. Ưu đãi được áp dụng sẽ là nội dung có hiệu lực vào ngày sử dụng, không phải nội dung tại thời điểm xác nhận. Mong quý khách thông cảm.'],
   reserve:['MAKE A RESERVATION','ご予約はこちらから','예약하기','ĐẶT BÀN NGAY'],
   open:['OPEN','営業時間','영업시간','GIỜ MỞ CỬA'],
   back:['← BACK','← 戻る','← 뒤로','← QUAY LẠI']
@@ -144,8 +144,8 @@ const N={ // [en, ja, ko, vi]
   hiroshima_shop:['Hiroshima / Wagyu','広島 / 和牛','히로시마 / 와규','Hiroshima / Wagyu'],
   hanoi_shop:['Ha Noi / Gyukatsu','ハノイ / 牛カツ','하노이 / 규카츠','Hà Nội / Bò cốt lết Nhật'],
   hochiminh_shop:['Ho Chi Minh / Japanese Unagi','ホーチミン / 日本鰻','호치민 / 일본 장어','Hồ Chí Minh / Lươn Nhật'],
-  fujiyoshida_unagi:['Fujiyoshida / Japanese Unagi','Fujiyoshida / 日本鰻','후지요시다 / 일본 장어','Fujiyoshida / Lươn Nhật'],
-  fujiyoshida_wagyu:['Fujiyoshida / Wagyukatsu','Fujiyoshida / 牛カツ','후지요시다 / 규카츠','Fujiyoshida / Bò cốt lết Nhật']
+  fujiyoshida_unagi:['Fujiyoshida / Japanese Unagi','富士吉田 / 日本鰻','후지요시다 / 일본 장어','Fujiyoshida / Lươn Nhật'],
+  fujiyoshida_wagyu:['Fujiyoshida / Wagyukatsu','富士吉田 / 牛カツ','후지요시다 / 규카츠','Fujiyoshida / Bò cốt lết Nhật']
 };
 let lang=0;
 const CNT=[n=>`${n} ${n>1?'STORES':'STORE'}`,n=>`${n}店舗`,n=>`${n}개 매장`,n=>`${n} CỬA HÀNG`];
@@ -176,7 +176,7 @@ const SHOPS={
      ['Tầng 1, Tòa nhà Rearino Higashi Shinsaibashi','1-4-21 Higashi Shinsaibashi, Q. Chuo','TP. Osaka, Osaka 542-0083']],
     'TEL 06-6210-4391','18:00-22:00'),
   nagahoribashi:S('GYUKATSU',
-    ['Wagyukatsu YOSAKURA<br>Nagahoribashi','牛かつ世桜長堀橋店','규카츠 요사쿠라 나가호리바시점','Gyukatsu YOSAKURA Chi nhánh Nagahoribashi'],
+    ['Wagyukatsu YOSAKURA<br>Nagahoribashi','牛カツ世桜長堀橋店','규카츠 요사쿠라 나가호리바시점','Gyukatsu YOSAKURA Chi nhánh Nagahoribashi'],
     'YOSAKURA-NAGAHORI','https://www.tablecheck.com/ja/gyukatsu-yosakura-nagahoribashi/reserve/message?utm_source=google',
     [['1-3-13 Higashi Shinsaibashi, Chuo-ku','Osaka-shi, Osaka'],
      ['大阪府大阪市中央区東心斎橋1丁目3-13'],
@@ -185,7 +185,7 @@ const SHOPS={
     'TEL 06-6755-8893','10:30-14:30 / 18:00-22:00'),
   nagahoribashi_unagi:S('UNAGI',
     ['Japanese Unagi YOSAKURA<br>Nagahoribashi','日本鰻世桜長堀橋店','일본 장어 요사쿠라 나가호리바시점','Lươn Nhật YOSAKURA Chi nhánh Nagahoribashi'],
-    'YOSAKURA-NAGAHORI-UNAGI','https://www.tablecheck.com/ja/dotonborikurofune',
+    'YOSAKURA-NAGAHORI-UNAGI','https://www.tablecheck.com/ja/japaneseunagi-yosakura-nagahoribashi',
     [['1-4-21 Higashi Shinsaibashi, Chuo-ku','Osaka-shi, Osaka'],
      ['大阪府大阪市中央区東心斎橋1丁目4-21'],
      ['오사카부 오사카시 주오구 히가시신사이바시 1-4-21'],
@@ -193,8 +193,8 @@ const SHOPS={
     'TEL 06-6210-4391','10:30-14:00'),
   /* ★仮データ：クーポンコード・予約URLは本来の情報に差し替えてください */
   namba_temakisushi:S('TEMAKISUSHI',
-    ['Temakisushi YOSAKURA<br>Namba','手巻き寿司世桜','데마키스시 요사쿠라','Temakisushi YOSAKURA'],
-    'YOSAKURA-NAMBA-TEMAKI','https://www.tablecheck.com/ja/gyukatsu-yosakura-nagahoribashi/reserve/message?utm_source=google',
+    ['Temakisushi YOSAKURA<br>Namba','手巻き寿司世桜店','데마키스시 요사쿠라','Temakisushi YOSAKURA'],
+    'YOSAKURA-NAMBA-TEMAKI','',
     [['1-3-11 Namba, Chuo-ku','Osaka-shi, Osaka'],
      ['大阪府大阪市中央区難波1丁目3-11'],
      ['오사카부 오사카시 주오구 난바 1-3-11'],
@@ -249,7 +249,7 @@ const SHOPS={
      ['3-15-7 Shimoyoshida, TP. Fujiyoshida','Yamanashi']],
     'TEL 0555-72-9329','11:00-16:00'),
   hanoi_shop:S('GYUKATSU',
-    ['Gyukatsu YOSAKURA<br>Phan Ke Binh','牛カツ世桜ファンケビン','규카츠 요사쿠라 판케빈점','Gyukatsu YOSAKURA Chi nhánh Phan Kế Bính'],
+    ['Gyukatsu YOSAKURA<br>Phan Ke Binh','牛カツ世桜ファンケビン店','규카츠 요사쿠라 판케빈점','Gyukatsu YOSAKURA Chi nhánh Phan Kế Bính'],
     'YOSAKURA-HANOI','https://www.tablecheck.com/ja/gyukatsuyosakura-vietnam/reserve/message?utm_source=google&rwg_token=AFd1xnHCMZ8FT5hdha9Q0XRslc_6eFJE5bdJB54VqSevBcHvPZVUPfogrMbkvZkty_FZKWmcGUOOMVqWRspiRcYRP9S0uGsk7qoubHr69b1XrPbrGGi5vUQ%3D',
     [['1F 146, Phan Ke Binh Street, Ba Dinh, Ha Noi'],
      ['ベトナム ハノイ市 バーディン区','ファンケビン通り146 1階'],
@@ -417,7 +417,7 @@ function renderShop(id){
   <div class="slider" id="slider">${[1,2,3].map(i=>`<img src="images/${base}-food-${i}.png" alt="" loading="eager" decoding="async" fetchpriority="high">`).join('')}</div>
   <div class="offer"><small data-u="special"></small><br><span class="pct">10<small>%</small> OFF</span>
     <p data-u="note"></p></div>
-  <a class="resv" href="${d.url}" target="_blank" rel="noopener" data-u="reserve"></a>`;
+  ${d.url?`<a class="resv" href="${d.url}" data-shop="${id}" target="_blank" rel="noopener" data-u="reserve"></a>`:''}`;
   if(!NO_VIDEO.includes(id))mountVideo(id);
 }
 
@@ -475,6 +475,8 @@ function updateText(){
   document.querySelectorAll('[data-sn]').forEach(e=>e.innerHTML=SHOPS[e.dataset.sn].name[lang]);
   document.querySelectorAll('[data-sa]').forEach(e=>e.innerHTML=SHOPS[e.dataset.sa].addr[lang].join('<br>'));
   document.querySelectorAll('[data-u]').forEach(e=>e.textContent=UI[e.dataset.u][lang]);
+  // 予約リンクを表示中の言語のTableCheckページに切り替える（/ja/ → /en/・/ko/・/vi/）
+  document.querySelectorAll('a.resv').forEach(a=>a.href=SHOPS[a.dataset.shop].url.replace('/ja/',`/${LANGS[lang][0]}/`));
   layoutPins();
   $('back').textContent=UI.back[lang];
   document.documentElement.lang=LANGS[lang][0];
